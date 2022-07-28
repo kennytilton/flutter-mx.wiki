@@ -15,7 +15,6 @@ in repo:
 - touch puspec.yaml
 - rm -rf .clojuredart
 - flutter clean
-- touch .dart_tool/package_config.json
 
 now: clj -M -m cljd.build flutter
 ```
