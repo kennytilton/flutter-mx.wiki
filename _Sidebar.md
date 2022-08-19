@@ -6,4 +6,4 @@
 
 ## Reference
 
-## Programming Tips
+## [Programming Tips](https://github.com/kennytilton/flutter-mx/wiki/Programming-Tips)
