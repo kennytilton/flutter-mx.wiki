@@ -1,4 +1,4 @@
-#h1 How to configure widgets not yet exposed by f/mx
+# How to configure widgets not yet exposed by f/mx
 Exposing a native Flutter widget in the Flutter/MX, or f/mx, API requires custom selection of the right f/mx "factory" macro for that widget. Examples from the f/mx core:
 ```
 (deftag tiltontec.flutter-mx.factory/k1-param1-stateless text m/Text)
