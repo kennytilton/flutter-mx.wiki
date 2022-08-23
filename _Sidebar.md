@@ -1,6 +1,7 @@
 # Table of Contents
 
 ## History
+### [Origin Story](https://github.com/kennytilton/flutter-mx/wiki/Matrix-history)
 
 ## Differences
 
