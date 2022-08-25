@@ -38,7 +38,16 @@ First, some background: Flutter/MX differs from other GUIs wrapped by Matrix: no
       {:appBar (fx/app-bar
                  {:title (m/Text "Welcome to Flutter/MX World")})
 ```
-Note also the lisp-case, or kebab-case, spelling of `scaffold` and `app-bar`, the keys being all lower case separated by hyphens.  Another example is the native Flutter `:style` parameter here:
+Note also the lisp-case, or kebab-case, spelling of `scaffold` and `app-bar`. Hold that thought.  
+
+Another example, with both the theme and appBar supplied as native Flutter widgets:
+```
+(fx/material-app {:title "Two Counters (MX)"
+                 :theme (cF (ThemeData .primarySwatch Colors/blue))}
+    (fx/scaffold
+      {:appBar (AppBar .title (Text "Two Counters (MX)"))}
+```
+Another example is the native Flutter `:style` parameter here:
 ```
 (fx/text {:style (p/TextStyle .color m.Colors/black
                              .fontSize 18.0)}
@@ -56,5 +65,5 @@ All that said, the astute reader will note that the Flutter parameter `.appBar` 
 ## Summary
 Two rules:
 * for Matrix-powered constructors, use lisp-case. For native Dart or CLJD alpha/widget constructors use camelCase; and
-* when specifying f/mx constuctors, use camelCase for parameters for pass through to the native Dart constructor.
+* when specifying f/mx constructors, use camelCase for parameters that passthrough to the native Dart constructor.
 
