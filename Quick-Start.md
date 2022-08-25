@@ -29,3 +29,32 @@ In this overview we will take a "big picture" look at Flutter/MX, or `f/mx`, in 
              :value (cI 0)}
             (str (md/my-value))))))))
 ```
+Let us walk through that line by line touching on the `f/mx` differences. This small example will let us get to them all.
+
+## camelCase vs lisp-case: syntax in a hybrid world
+First, some background: Flutter/MX differs from other GUIs wrapped by Matrix: not all structure comes from the fmx API. Where we like, native Flutter widgets can be included. As well, CLJD alpha `widget` structure can be included. Note here the `(m/Text...)` offered as the appBar for an fmx Scaffold:
+```
+(fx/scaffold
+      {:appBar (fx/app-bar
+                 {:title (m/Text "Welcome to Flutter/MX World")})
+```
+Note also the lisp-case, or kebab-case, spelling of `scaffold` and `app-bar`, the keys being all lower case separated by hyphens.  Another example is the native Flutter `:style` parameter here:
+```
+(fx/text {:style (p/TextStyle .color m.Colors/black
+                             .fontSize 18.0)}
+            "You clicked the button this many times:")
+```
+That is the background. And now the point: we at first tried having fmx constructors identical to the native Dart constructor names, differentiated only by C:JD namespace, and the lack of visible differentiation proved terribly off-putting.
+
+> Besides, when Lisp programmers wrap a foreign library, they _always_ produce a Lispy API.
+
+### an exception: names of parameters passed thru to Flutter
+All that said, the astute reader will note that the Flutter parameter `.appBar` maintains its camelCase when converted to the fmx parameter  `:appBar`. Why the exception? Two reasons:
+1. now f/mx does not need to "wrap" every parameter name, or hope that a generic translator will suffice for all cases; and 
+1. we get a visual reminder that _these_ parameters are for Flutter.
+
+## Summary
+Two rules:
+* for Matrix-powered constructors, use lisp-case. For native Dart or CLJD alpha/widget constructors use camelCase; and
+* when specifying f/mx constuctors, use camelCase for parameters for pass through to the native Dart constructor.
+
