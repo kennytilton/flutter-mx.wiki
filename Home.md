@@ -1,9 +1,9 @@
 ## Welcome to the Flutter/MX Wiki
 
-Flutter/MX (`f/mx` for short) applies the [Matrix](https://github.com/kennytilton/matrix/blob/main/README.md) reactive library to [Flutter](https://flutter.dev/), with [ClojureDart](https://github.com/Tensegritics/ClojureDart) as the implementation language.
+Flutter/MX (`f/mx` for short) applies the [Matrix](https://github.com/kennytilton/matrix/blob/main/README.md) reactive library to [Flutter](https://flutter.dev/), a Dart GUI, with [ClojureDart](https://github.com/Tensegritics/ClojureDart) as the implementation language.
 
 ### Flutter
-Flutter is implemented in Google's statically typed [Dart](https://dart.dev/), a "client-optimized language for developing fast apps on any platform". By "any" they mean Web, mobile (iOS or Android), and even desktop. 
+Flutter is implemented in Google's statically typed [Dart](https://dart.dev/), a "client-optimized language for developing fast apps on any platform". By "any" they mean Web, mobile (iOS or Android), and even Win32, Cocoa, or UNIX desktops. 
 
 ### ClojureDart
 ClojureDart is a port of Clojure to Dart, and comes with substantial Flutter support. That support includes dozens of self-contained example apps implemented using `cljd.flutter.alpha2` macrology to make Flutter more approachable. Widgets implemented using `alpha2` may be included as sub-components in an `f/mx` component, but not the other way around. 
