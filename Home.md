@@ -17,15 +17,7 @@ Matrix adds a deep reactive/declarative paradigm to our mix, and more. Matrix br
 * _no publish/subscribe_: a property's dependencies are detected automatically at run time, so there is no need to "subscribe" explicitly. Likewise, any change to a property gets propagated automatically to any dependent properties (without [glitches](https://en.wikipedia.org/wiki/Glitch), so there is no need to "publish" explicitly;
 * _unfettered scope_: Any property formula can "see" any property of any other instance in the application. (Inadvertent cycles are detected at run time and an exception thrown.) Likewise, imperative code can reach and update any "input" instance property;
 * _the prototype object paradigm_: any instance can be authored with custom properties as needed to track application state. This is how Matrix apps avoid the disconnect of a secondary store. Again, a Matrix GUI app _is_ its own store.
+* _universal_ reactivity: all interesting program state can be made reactive. When dealing with any non-reactive subsystem, we can write or less straightforward "glue" code to make it reactive. (Flutter itself was a less straightforward gluing exercise!)
 
-MORE TO COME!
-
-
-## Next steps for Flutter/MX
-We will be working on this for a while. To move things along for those just exploring `f/mx`, we plan first a code walkthrough of a few [CLJD Samples](https://github.com/Tensegritics/ClojureDart/tree/main/samples) that have been ported from `alpha/widget` to `f/mx`. That will let the reader cut straight to the chase of:
-* `f/mx` constructor syntax twists; and
-* the fun part, Matrix reactive dataflow mechanics.
-
-The goal at first will be to support new developers actually coding `f/mx`, especially those already coding CLJD+Flutter.
-
-More to come RSN.
+### Proof of concept?
+This is just a proof of concept release, with little documentation and the Flutter API only partly exposed. Please contact its author for enthusiastic support: DM @kennytilton on the Clojurians or FlutterDev Slacks and I will be happy to pair with you to get you rolling.
