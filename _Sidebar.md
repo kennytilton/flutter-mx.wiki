@@ -3,7 +3,8 @@
 ## History
 ### [Origin Story](https://github.com/kennytilton/flutter-mx/wiki/Matrix-history)
 
-## Differences
+## Architecture
+### [The Family](https://github.com/kennytilton/flutter-mx/wiki/The-Family)
 
 ## Reference
 
