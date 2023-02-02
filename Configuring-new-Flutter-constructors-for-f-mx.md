@@ -51,4 +51,186 @@ That is just one example of how the answers to these questions guide my choice o
 Now let us work thru some more examples to discover the edge cases I have handled so far.
 
 ## Existing wrappers
-to be continued
+
+
+* k1-child-stateful: only one child is allowed, and that will be passed as `:child` to the constructor.
+* k1-child-stateless: see stateful variant
+* k1-content-stateless: only one child is allowed, and that will be passed as `:content` to the constructor.
+* children-stateless: the MX `kids` get passed as `:children`.
+* childless-stateless: simple. Examples: AppBar, DataTable, RoundedRectangleBorder, ListTile, FlutterLogo
+* konly-param1-stateless: only one child allowed, and that is passed as the first parameter to the constructor. Examples: Text.
+
+
+
+(defmacro konly-param1-stateful [fx-class fx-props mx-props only-kid]
+  (let []
+    `(tiltontec.flutter-mx.factory/make-fx (new tiltontec.flutter-mx.factory/FXDartWidget)
+       ~fx-props
+       (assoc ~mx-props
+         :_param-1 (tiltontec.cell.core/cF ~only-kid)
+         :fx-class (quote ~fx-class)
+         :fx-gen (fn [me ctx]
+                   (reify :extends (m/StatefulWidget
+                                     .key (tiltontec.flutter-mx.core/fx-resolve me ctx
+                                            (tiltontec.model.core/mget me :key)))
+                     (~'createState [_#]
+                       (reify :extends w/State
+                         (^void ~'initState [this]
+                           ;(.initState ~'^super this)
+                           (tiltontec.flutter-mx.factory/record-fx$state me this)
+                           (when-let [init (mget me :initState)]
+                             (dpx :calling-initstate-of (tiltontec.cell.base/minfo me))
+                             (init this me)))
+                         (~'build [_# ctx]
+                           (dpx :konly-param1-stateful-build-entry)
+                           (with-flutter-ref
+                             (~fx-class (tiltontec.flutter-mx.core/fx-render ctx
+                                          (mget me :_param-1))
+                               ~@(let [kvs (for [[k# _#] fx-props]
+                                             [(symbol (str "." (name k#)))
+                                              `(tiltontec.flutter-mx.core/fx-resolve ~k# me ctx
+                                                 (tiltontec.model.core/mget me ~k#))])]
+                                   (apply concat kvs))))))))))
+       nil)))
+
+(defmacro childless-stateful [fx-class fx-props mx-props]
+  (let []
+    `(tiltontec.flutter-mx.factory/make-fx (new tiltontec.flutter-mx.factory/FXDartWidget)
+       ~fx-props
+       (assoc ~mx-props
+         :fx-class (quote ~fx-class)
+         :fx-gen (fn [me ctx]
+                   (reify :extends (m/StatefulWidget
+                                     .key (tiltontec.flutter-mx.core/fx-resolve me ctx
+                                            (tiltontec.model.core/mget me :key)))
+                     (~'createState [_#]
+                       (reify :extends w/State
+                         (^void ~'initState [this]
+                           ;(.initState ~'^super this)
+                           (tiltontec.flutter-mx.factory/record-fx$state me this)
+                           #_(when-let [init (mget me :initState)]
+                               (init this me)))
+                         (~'build [_# ctx]
+                           (with-flutter-ref
+                             (~fx-class
+                             ~@(let [kvs (for [[k# _#] fx-props]
+                                           [(symbol (str "." (name k#)))
+                                            `(tiltontec.flutter-mx.core/fx-resolve ~k# me ctx
+                                               (tiltontec.model.core/mget me ~k#))])]
+                                 (apply concat kvs))))))))))
+       nil)))
+
+
+(defmacro prop-param1-childless-stateful [p1-prop-name fx-class fx-props mx-props]
+  (let []
+    `(tiltontec.flutter-mx.factory/make-fx (new tiltontec.flutter-mx.factory/FXDartWidget)
+       ~fx-props
+       (assoc ~mx-props
+         :fx-class (quote ~fx-class)
+         :fx-gen (fn [me ctx]
+                   (reify :extends (m/StatefulWidget
+                                     .key (tiltontec.flutter-mx.core/fx-resolve me ctx
+                                            (tiltontec.model.core/mget me :key)))
+                     (~'createState [_#]
+                       (reify :extends w/State
+                         (^void ~'initState [this]
+                           ;(.initState ~'^super this)
+                           (tiltontec.flutter-mx.factory/record-fx$state me this)
+                           (when-let [init (mget me :initState)]
+                             (init this me)))
+                         (~'build [_# ctx]
+                           (with-flutter-ref
+                             (~fx-class (tiltontec.flutter-mx.core/fx-resolve :ico-prop me ctx
+                                        (tiltontec.model.core/mget me ~p1-prop-name))
+                             ~@(let [kvs (for [[k# _#] (dissoc fx-props p1-prop-name)]
+                                           [(symbol (str "." (name k#)))
+                                            `(tiltontec.flutter-mx.core/fx-resolve ~k# me ctx
+                                               (tiltontec.model.core/mget me ~k#))])]
+                                 (apply concat kvs))))))))))
+       nil)))
+
+(defmacro k1-body-stateful [fx-class fx-props mx-props body]
+  (let []
+    (assert (not (contains? fx-props :body))
+      (str "For " fx-class ", provide the body as (the only) child widget, not as a parameter."))
+    `(tiltontec.flutter-mx.factory/make-fx (new tiltontec.flutter-mx.factory/FXDartWidget)
+       ~fx-props
+       (assoc ~mx-props
+         :fx-class (quote ~fx-class)
+         :fx-gen (fn [me ctx]
+                   (reify :extends (m/StatefulWidget
+                                     .key (tiltontec.flutter-mx.core/fx-resolve me ctx
+                                            (tiltontec.model.core/mget me :key)))
+                     (~'createState [_#]
+                       (reify :extends w/State
+                         (^void ~'initState [this]
+                           ;(.initState ~'^super this)
+                           (tiltontec.flutter-mx.factory/record-fx$state me this)
+                           (when-let [init (tiltontec.model.core/mget me :initState)]
+                             (init this me)))
+                         (~'build [_# ctx]
+                           (let [bod# (tiltontec.flutter-mx.core/fx-resolve :kid1 me ctx
+                                        (first (tiltontec.model.core/md-kids me)))]
+                             (with-flutter-ref
+                               (~fx-class
+                               .body bod#
+                               ~@(let [kvs (for [[k# _#] fx-props]
+                                             [(symbol (str "." (name k#)))
+                                              `(tiltontec.flutter-mx.core/fx-resolve ~k# me ctx
+                                                 (tiltontec.model.core/mget me ~k#))])]
+                                   (apply concat kvs)))))))))))
+       (tiltontec.model.core/cFkids ~body))))
+
+
+(defmacro k1-home-stateful [fx-class fx-props mx-props & children]
+  (let []
+    ;(assert (not (contains? fx-props :home)) "k1-home-stateful passed :home param in FX props, but expects :home as first child")
+    ;(assert (not (contains? mx-props :home)) "k1-home-stateful sees :home in MX props, but expects :home as first child")
+    `(tiltontec.flutter-mx.factory/make-fx (new tiltontec.flutter-mx.factory/FXDartWidget)
+       ~fx-props
+       (assoc ~mx-props
+         :fx-class (quote ~fx-class)
+         :fx-gen (fn [me ctx]
+                   (reify :extends (m/StatefulWidget
+                                     .key (tiltontec.flutter-mx.core/fx-resolve me ctx
+                                            (tiltontec.model.core/mget me :key)))
+                     (~'createState [_#]
+                       (reify :extends w/State
+                         (^void ~'initState [this]
+                           ;(.initState ~'^super this)
+                           (tiltontec.flutter-mx.factory/record-fx$state me this)
+                           (when-let [init (tiltontec.model.core/mget me :initState)]
+                             ;; this is where widgets can build controllers who vsync
+                             (init this me)))
+                         (~'build [_# ctx]
+                           (let [bod# (tiltontec.flutter-mx.core/fx-resolve :kid1 me ctx
+                                        (first (tiltontec.model.core/md-kids me)))]
+                             (with-flutter-ref
+                               (~fx-class
+                               .home bod#
+                               ~@(let [kvs (for [[k# _#] fx-props]
+                                             [(symbol (str "." (name k#))) ;;k#
+                                              `(tiltontec.flutter-mx.core/fx-resolve ~k# me ctx
+                                                 (tiltontec.model.core/mget me ~k#))])]
+                                   (apply concat kvs)))))))))))
+       (tiltontec.model.core/cFkids ~@children))))
+
+
+
+(defmacro prop-param1-childless-stateless [prop fx-class fx-props mx-props]
+  (let []
+    `(tiltontec.flutter-mx.factory/make-fx (new tiltontec.flutter-mx.factory/FXDartWidget)
+       ~fx-props
+       (assoc ~mx-props
+         :fx-class (quote ~fx-class)
+         :fx-gen (fn [me ctx]
+                   (with-flutter-ref
+                     (~fx-class (tiltontec.flutter-mx.core/fx-resolve ~prop me ctx
+                                (tiltontec.model.core/mget me ~prop))
+                     ~@(let [kvs (for [[k# _#] (dissoc fx-props prop)]
+                                   [(symbol (str "." (name k#)))
+                                    `(tiltontec.flutter-mx.core/fx-resolve ~k# me ctx
+                                       (tiltontec.model.core/mget me ~k#))])]
+                         (apply concat kvs))))))
+       nil)))
+
