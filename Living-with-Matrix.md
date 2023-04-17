@@ -40,10 +40,12 @@ What went wrong was that switching to `fx/ignore-pointer` made _that_ the neares
 ```
 (tk/TeXViewDocument (let []
                       ;; wow this works
-                      (mget (fmu :raw-tex) :value))
+                      (mget (md/fmuinc :tex-pair) :value))
   .style (tk/TeXViewStyle...etc
 ```
-Now changes to the ancestors of our TexView will not throw off our search for the raw TeX string.
+Now changes to the ancestors of our TexView will not throw off our search for the raw TeX string. But...
+
+Why `fmuinc` instead of the usual `fmu`? The 'inc' is for "inclusive". The `fmu` utility searches up from but not including the provided node. Why does that matter if we now have the intervening `ignore-pointer`? Because we might eliminate that someday to get pointer events, then `me` would be the `:tex-pair`-named widget.
 
 ### Moral
 Lexical scope combined with Matrix management of the anaphor `me` are a very large part of why the Matrix D/X is so seamless, and being able to code Dart widgets in line with `f/mx` widgets means borrowing CLJDart code much easier, but if we want to leverage `f/mx` values and properties in our CLJDart code, make sure we know who "me" is.
