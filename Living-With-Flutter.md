@@ -29,3 +29,9 @@ _Solution:_ Wrap the outer TeXView, a Widget, in IgnorePointer.
              [(tk/TeXViewInkWell
    ...etc...
 ```
+_Other:_ IgnorePointer had not yet been wrapped by `f/mx`. Above we just used the Dart widget directly, which can be done because everything below it was also native Dart. But we also took a moment to add to the `f/mx` wrappings. We checked the [Flutter IgnorePointer doc](https://api.flutter.dev/flutter/widgets/IgnorePointer-class.html), saw there was one optional child, and went with:
+```
+(deftag tiltontec.flutter-mx.factory/k1-child-stateless ignore-pointer m/IgnorePointer)
+(deftag tiltontec.flutter-mx.factory/k1-child-stateless absorb-pointer m/AbsorbPointer)
+```
+"Ignore" completely ignores pointer events, letting them percolate up the view hierarchy; "Absorb" ignores except to consume the event so no one else sees it.
