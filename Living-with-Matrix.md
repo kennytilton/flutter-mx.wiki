@@ -44,3 +44,6 @@ What went wrong was that switching to `fx/ignore-pointer` made _that_ the neares
   .style (tk/TeXViewStyle...etc
 ```
 Now changes to the ancestors of our TexView will not throw off our search for the raw TeX string.
+
+### Moral
+Lexical scope combined with Matrix management of the anaphor `me` are a very large part of why the Matrix D/X is so seamless, and being able to code Dart widgets in line with `f/mx` widgets means borrowing CLJDart code much easier, but if we want to leverage `f/mx` values and properties in our CLJDart code, make sure we know who "me" is.
