@@ -34,7 +34,7 @@ What is wrong with that? See that "wow" comment? A bit of the surrounding code:
                       (mget me :value))
   .style (tk/TeXViewStyle...etc
 ```
-This code is using native (CLJ)Dart widgets. The "wow" is just about how cool is lexical scope, because `me` actually referred to the nearest _Flutter/MX_ widget, not the apparent TexViewDocument owner object.
+This code is using native (CLJ)Dart widgets. The "wow" is just about how cool is lexical scope, because `me` actually referred to the nearest _Flutter/MX_ widget, where the desired `:value` lived, not the apparent TexViewDocument owner object.
 
 What went wrong was that switching to `fx/ignore-pointer` made _that_ the nearest `me`, and that is not where the desired math string valued lived. An upcoming patch will make `(mget me :value)` fail of there is no `:value` property, but that would not really be a fix: what if we gave the `ignore-pointer` widget a `:value`? A switch to `mpar` would work now, but Flutter is widget-wrap happy, so the next refinement might break us again. So we solve the problem more robustly:
 ```
