@@ -1,4 +1,3 @@
-# Living with Flutter
 Random Flutter war stories and how they were survived.
 
 ## Life with Dart lib breaking changes
