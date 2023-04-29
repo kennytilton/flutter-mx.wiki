@@ -9,7 +9,7 @@ _Failed solution:_ Manually check and upgrade all direct dependencies. This fail
 
 _Solution:_
 * run `dart pub outdated` just to see what will happen next; and
-* run `dart pub upgrade` to upgrade dependencies.
+* run `dart pub upgrade` to upgrade dependencies. This takes care of pubspec.lock.
 
 ## Eliminating pointer responsiveness on display only TeXViewInkWell
 _Problem:_ Tapping a TeXViewDocument meant for display only caused an error on the onTap function being null.
