@@ -12,3 +12,5 @@
 ### [Quickstart for CLJD Pros](https://github.com/kennytilton/flutter-mx/wiki/FMX-for-ClojureDart-Flutter-pros)
 ### [Living With Flutter](https://github.com/kennytilton/flutter-mx/wiki/Living-With-Flutter)
 ### [Exposing more Flutter widgets](https://github.com/kennytilton/flutter-mx/wiki/Configuring-new-Flutter-constructors-for-f-mx)
+
+## [Gotchas](https://github.com/kennytilton/flutter-mx/wiki/Gotchas)
