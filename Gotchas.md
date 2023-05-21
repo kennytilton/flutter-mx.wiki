@@ -1,3 +1,3 @@
 # Flutter/MX Programming Gotchas
 
-Eventually a Table of Contents
+[Efficient lists, maintained inconsistently](https://github.com/kennytilton/flutter-mx/wiki/Proxies-vs-Widgets:-When-ValueKeys-do-the-right-thing,-and-we-do-not)
