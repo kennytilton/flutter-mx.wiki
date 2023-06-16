@@ -32,3 +32,19 @@ Note that as the search continues and models are created on the fly, these are e
 ```
 We were surprised when this worked, and took it as a good sign that it does.
 ```
+## Middle
+The middle phase of a model's life is simple:
+* if they have input cells, arbitrary procedural code can mutate them;
+* if they have formula cells, these might get triggered by a change to dependencies, input or formulaic;
+* if a property changes, any watch function will run;
+* nb. watch functions, can enqueue mutations of input cells for execution once the current mutation finishes propagating
+* nb. because formulas can compute _structure_, the overall population of models, the _matrix_, changes over time to make apps responsive.
+
+## End
+When a containing model decides it no longer needs nested models, their discard is noted by MX internals and they are quiesced.
+
+The function `md-quiesce` calls `c-quiesce` on any cells attached to properties, then adjusts its own _meta_ to make it clear it is no longer active. If it has an `on-quiesce` property, that will be dispatched by the MX engine. Useful for resource clean-up.
+
+Likewise, any cell can have an `on-quiesce` property, and those get dispatched.
+
+Finally, all cells "unlink" the two-way connections they have with dependents or dependencies.
