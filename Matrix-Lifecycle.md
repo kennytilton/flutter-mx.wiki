@@ -14,12 +14,13 @@ Let us look at the details of the processing done by `make`:
 * each property gets awakened, in the order they appear;
   * if a property is provided an _input cell_, the initial value is installed in the property;
   * if a property receives a _formula cell_, the formula is run at once to produce the property's initial value;
+  * a formula->input cell runs once to compute an initial value from arbitrary other state, then convert to an input cell. This can be compared to an OO constructor function doing interesting one-time initialization of a new instance; 
   * if a property has a `watch` function, it gets dispatched at once in case a widget requires external initialization;
   * a watch function can decide to make a state change, but must use a "deferral" API to enqueue the change for later.
   * n.b.: the _prior-value_ passed to the watch function during `md-awaken` is the symbol `unbound`.
-  * if a formula `make`s nested models, they are immediately awakened. This can recursively expand as far as memory allows. Hence `Big Bang`.  
+  * if a formula `make`s nested models, they are immediately awakened. This can recursively expand as far as memory allows. Hence `Big Bang`.
 
-### JIT Structure
+#### JIT Structure
 The experienced MX developer may spot something scary in the Big Bang:
 * given: formulas are free to navigate to any other model in the larger "Matrix" of models; and
 * given: properties are awakened in no particular order: 
