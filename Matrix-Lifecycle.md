@@ -2,12 +2,12 @@
 No surprise: the Matrix (MX) lifecycle includes clear beginning, middle, and end stages.
 * _Beginning_ The API `make` function to create new models, and the immediate call to `md-awaken` to initialize and connect all reactive properties, including invoking any `watch` functions on those properties. We want models to hit the ground running, if you will, meaning they are fully operational as soon as `make` returns. Where property formulas `make` other models, those get recursively awakened.
 * _Middle_ External events change individual properties, one at a time, with each change propagating fully to other, dependent properties. The entire DAG is made current with a change to X before `(mset! X 42)` returns, including dispatching any `watch` functions on the changing properties. Watch functions may enqueue reactive changes for execution after the change it is observing completes propagating.
-* _End_ If a formula that made models runs again, and produces a different set of models, the lost models are "quiesced", whith any `on-quiesce` handlers being called, and with reach reactive `cell` also quiesced, disconnecting from other cells, and again having optional `on-quiesce` functions called.
+* _End_ If a formula that made models runs again, and produces a different set of models, the lost models are "quiesced", with any `on-quiesce` handlers being called, and with reach reactive `cell` also quiesced, disconnecting from other cells, and again having optional `on-quiesce` functions called.
 
 Let us look at each in detail.
 
 ## Beginning -- A Big Bang
-The largest MX app, consisting perhaps of dozens of widgets, gets created by a single call to `make`, to create and activate one `model`. The rest of the app gets created as properties of the original model are run, and some decide to create other models. This continues recursively, until a full application structure is produced, rooted by the original.
+The largest MX app, consisting perhaps of dozens of widgets, gets created by a single call to `make`, to create and activate one `model`. The rest of the app gets created as formula properties of the first model are evaluated, some of which create other models. This continues recursively, until a full application structure is produced, rooted by the original.
 
 Let us look at the details of the processing done by `make`:
 * some internals housekeeping we can ignore;
