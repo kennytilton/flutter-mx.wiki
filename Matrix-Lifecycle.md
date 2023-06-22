@@ -31,8 +31,10 @@ The answer is JIT state. The navigation utility does an expanding depth-first, l
 Note that as the search continues and models are created on the fly, these are enqueued for their own awakening.
 
 ```
-We were surprised when this worked, and take it as a good sign that it worked on the first try. The one tweak made was to _not_ establish dependencies on the `kids` property during navigation, even though a formula explicitly reading a `kids` property _does_ establish a dependency. If we are simply navigating to X to use it, our dependency is on X, not the incidental navigation to find X.
+We were surprised when this worked, and take it as a good sign that it worked on the first try.
 ```
+The one tweak made was _not_ to establish dependencies on the `kids` property during navigation, even though a formula explicitly reading a `kids` property _does_ establish a dependency. If we are simply navigating to X to use it, our dependency is on X, not the incidental navigation to find X. But if a formula explicitly reads another model's `kids`, it cares if they change.
+
 
 ## Middle
 The middle phase of a model's life is simple:
