@@ -1,7 +1,8 @@
 # Matrix Lifecycle
 No surprise. The Matrix (MX) lifecycle has a well-defined beginning, middle, and end.
 * _Beginning_ --The API `make` function. It creates a new model, and immediately calls `md-awaken` to initialize and connect all reactive properties, including invoking any `:watch` functions on a property. We want models to hit the ground running, if you will, meaning they are fully operational by the time `make` returns them. Where property formulas `make` other models, those get recursively awakened _before the original call to `make` returns_.
-* _Middle_ -- Now external events are handled, and handlers are free to change designated individual model properties, one at a time, with each change propagating fully to other, dependent properties. The entire DAG is made current with a change to X before `(mset! X 42)` returns, including dispatching any `watch` functions on the changing properties. Watch functions may enqueue reactive changes for execution after the change it is observing completes propagating.
+* _Middle_ -- Now external events are handled, and handlers are free to change designated individual model properties, one at a time, with each change propagating fully to other, dependent properties. The entire DAG is made current with a change to X before `(mset! X 42)` returns, including dispatching any `watch` functions on the changing properties. 
+  * Watch functions can enqueue reactive changes for execution after the current change completes propagating. A global "watch manager" can be declared to handle deferred changes, should they require coordination.
 * _End_ -- If a formula that generated models runs a second time, and produces a different set of models, the lost models are "quiesced", with any `on-quiesce` handlers being called, and with reach reactive `cell` also quiesced, disconnecting from other cells, and again having optional `on-quiesce` functions called.
 
 Let us look at each in detail.
@@ -22,18 +23,16 @@ Let us look at the details of the processing done by `make`:
 
 #### JIT Structure
 The experienced MX developer may spot something scary in the Big Bang:
-* given: formulas are free to navigate to any other model in the larger "Matrix" of models; and
-* given: properties are awakened in no particular order: 
-* problem: how can a formula be sure the model, to which it wants to navigate, has been created?
+* _given:_ that formulas are free to navigate to any other model in the larger "Matrix" of models; and
+* _given:_ that properties are awakened in no particular order: 
+* _problem:_ how can a formula be sure the model, to which it wants to navigate, has been created?
 
-The answer is JIT state. The navigation utility does an expanding depth-first, left-to-right search starting from some model starting point. It does this by asking for the `kids` of the model. If they have not yet been computed, they then will be. If the descendant search fails, the parent of the original model is recursively searched similarly, skipping the original.
-
-Note that as the search continues and models are created on the fly, these are enqueued for their own awakening.
+The answer is JIT (just in time) model building. The navigation utility does an expanding depth-first, left-to-right search starting from some starting model. It does this by asking for the `kids` of the model. If they have not yet been computed, then they will be JIT, each enqueued for their own awakening. If the descendant search fails, the parent of the original model is searched similarly.
 
 ```
-We were surprised when this worked, and take it as a good sign that it worked on the first try.
+We were surprised when this worked, and take it as a good sign that it worked out of the box.
 ```
-The one tweak made was _not_ to establish dependencies on the `kids` property during navigation, even though a formula explicitly reading a `kids` property _does_ establish a dependency. If we are simply navigating to X to use it, our dependency is on X, not the incidental navigation to find X. But if a formula explicitly reads another model's `kids`, it cares if they change.
+The one tweak made was _not_ to establish dependencies on the `kids` property during navigation, even though, by contrast, a formula explicitly reading a `kids` property _does_ establish a dependency. The rationale: if we are simply navigating to X to use it, our dependency is on X, not the incidental navigation to find X. But if a formula explicitly reads another model's `kids`, it cares if they change.
 
 
 ## Middle
