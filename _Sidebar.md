@@ -6,6 +6,7 @@
 ## Architecture
 ### [The Family](https://github.com/kennytilton/flutter-mx/wiki/The-Family)
 ### [Model Lifecycle](https://github.com/kennytilton/flutter-mx/wiki/Matrix-Lifecycle)
+### [Research: Functional MX](https://github.com/kennytilton/flutter-mx/wiki/Functional-MX)
 
 ## Reference
 
