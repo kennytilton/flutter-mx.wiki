@@ -12,7 +12,7 @@ Fortunately, macros let us expand the above snippet into:
    :kids (cFkids (make 'text 
                     :content (cF "Hi, Mom."))))
 ```
-Now the manufacture of the `text` widget is deferred until the `center` widget has been created, and can be passed to the `text` constructor. If the `text` needed to navigate, it could: `(text (mget (fmu :counter) :value))`.
+Now the manufacture of the `text` widget is deferred until the `center` widget has been created, because `cFkids` itself defers the creation of the children. When those children are created, the parent `center` can be passed to the `text` constructor. If the `text` needed to navigate, it could: `(text (mget (fmu :counter) :value))`.
 
 The overarching goal is to eliminate boilerplate, the noise that slows down coding and makes code harder to understand and modify.
 
