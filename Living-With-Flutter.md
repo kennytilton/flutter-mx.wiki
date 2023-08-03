@@ -1,5 +1,24 @@
 Random Flutter war stories and how they were survived.
 
+## New package needs higher Mac OS X version
+_Problem:_ We `flutter pub add flutter_tts`. A build for iOS works fine. A build for `macos` error says fluuter_tts needs a higher version and fails. Sadly, at this writing it does not say what is the current version nor even the version need.
+
+_Solution:_
+* Check pub.dev for [flutter_tts](https://pub.dev/packages/flutter_tts). Scroll down to a Mac OS X entry. Note that it says `10.5`.
+* Edit `macos/PodFile` and change the first line to say `platform :osx, '10.15'`; and
+* open `Runner.xcodeproj` in XCode. On the left select the top `Runner` entry and above that the `Project navigator` icon on the left, a folder icon. In the panel to the right, select the "General" tab. Find the "Minimum Deployments" section and open if necessary to see the "macOS" dropdown. Select `10.15` and exit XCode. 
+
+A `macos` build should now succeed.
+
+## `macos` builds start throwing odd errors
+_Problem:_ After fiddling with the contents of `macos`, builds start failing and we cannot get back.
+
+_Solution:_
+* `cd` into the project directory
+* `rm -rf macos`
+* `clj -M:cljd init` This will recreate `macos`. Do _not_ use `flutter create --platforms=macos .` for this.
+* if we have bumped the "osx" version as per the above, repeat those steps.
+
 ## Life with Dart lib breaking changes
 _Problem:_ The app was refusing to build because sth somewhere was hitting a File function with the wrong number of parameters.
 
