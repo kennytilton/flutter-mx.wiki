@@ -1,7 +1,7 @@
 Random Flutter war stories and how they were survived.
 
 ## New package needs higher Mac OS X version
-_Problem:_ We `flutter pub add flutter_tts`. A build for iOS works fine. A build for `macos` error says fluuter_tts needs a higher version and fails. Sadly, at this writing it does not say what is the current version nor even the version need.
+_Problem:_ We `flutter pub add flutter_tts`. A build for iOS works fine. A build for `macos` error says fluuter_tts needs a higher version and fails. Sadly, at this writing it does not say what is the current version nor even the version needed.
 
 _Solution:_
 * Check pub.dev for [flutter_tts](https://pub.dev/packages/flutter_tts). Scroll down to a Mac OS X entry. Note that it says `10.15`.
@@ -16,7 +16,7 @@ _Problem:_ After fiddling with the contents of `macos`, builds start failing and
 _Solution:_
 * `cd` into the project directory
 * `rm -rf macos`
-* `clj -M:cljd init` This will recreate `macos`. Do _not_ use `flutter create --platforms=macos .` for this.
+* `clj -M:cljd init` This will recreate `macos`. Do _not_ use `flutter create --platforms=macos .` for this; `cljd init` makes adjustments needed by CLJD; and
 * if we have bumped the "osx" version as per the above, repeat those steps; `cljd init` defaults to 10.14 at this writing.
 
 ## Life with Dart lib breaking changes
