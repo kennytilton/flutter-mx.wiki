@@ -16,7 +16,8 @@ _Problem:_ After fiddling with the contents of `macos`, builds start failing and
 _Solution:_
 * `cd` into the project directory
 * `rm -rf macos`
-* `clj -M:cljd init` This will recreate `macos`. Do _not_ use `flutter create --platforms=macos .` for this; `cljd init` makes adjustments needed by CLJD; and
+* `clj -M:cljd init` This will recreate `macos` (but see next bullet). Do _not_ use `flutter create --platforms=macos .` for this; `cljd init` makes adjustments needed by CLJD;
+* if the above fails, try zapping the `ios` directory as well; and
 * if we have bumped the "osx" version as per the above, repeat those steps; `cljd init` defaults to 10.14 at this writing.
 
 ## Life with Dart lib breaking changes
