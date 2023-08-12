@@ -3,7 +3,7 @@ Random Flutter war stories and how they were survived.
 ## Re-populated component not redrawn
 _Problem:_ Tracing shows, for example, the children of a `grid-view+count` being rebuilt, but the screen only refreshes occasionally.
 
-_Analysis:_ Tracing also shows `setState` being called automagically by `f/mx`, but Flutter, during its re-render, will blindly re-use an old widget _unless_ we use `keys` to dissuade it.
+_Analysis:_ Tracing also shows `setState` being called automagically by `f/mx`, but Flutter, during its re-render, will blindly re-use an old widget _unless_ we use `key`s to dissuade it.
 
 _Solution:_ Just add a `:key` to pass through to Flutter. In this case, if we see the same `File` object we are OK with the widget being re-used.
 ```
@@ -11,7 +11,7 @@ _Solution:_ Just add a `:key` to pass through to Flutter. In this case, if we se
    {:crossAxisCount 4}
    (mapv (fn [image-file]
             (fx/hero {:tag "imageHero"
-                      :key (m/ValueKey (.-path image-file))} ;; <----- prevent re-use unless the path is the same
+                      :key (m/ValueKey image-file)} ;; <----- prevent re-use unless the path is the same
               (m/Image.file image-file
                     .width 240 .height 256
                     .fit m/BoxFit.cover)))
@@ -19,7 +19,7 @@ _Solution:_ Just add a `:key` to pass through to Flutter. In this case, if we se
 ```
 
 ## New package needs higher Mac OS X version
-_Problem:_ We `flutter pub add flutter_tts`. A build for iOS works fine. A build for `macos` error says fluuter_tts needs a higher version and fails. Sadly, at this writing it does not say what is the current version nor even the version needed.
+_Problem:_ We `flutter pub add flutter_tts`. A build for iOS works fine. A build for `macos` error says flutter_tts needs a higher version and fails. Sadly, at this writing it does not say what is the current version nor even the version needed.
 
 _Solution:_
 * Check pub.dev for [flutter_tts](https://pub.dev/packages/flutter_tts). Scroll down to a Mac OS X entry. Note that it says `10.15`.
