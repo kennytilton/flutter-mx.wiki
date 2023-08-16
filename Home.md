@@ -6,7 +6,7 @@ Flutter/MX applies the [Matrix](https://github.com/kennytilton/matrix/blob/main/
 The Flutter GUI is written in Google [Dart](https://dart.dev/), a "client-optimized language for developing fast apps on any platform". By "any" they mean Web, mobile (iOS or Android), and even Win32, Cocoa, or UNIX desktops. Parenthetically, Dart is statically typed and object-oriented, and Flutter, we will see, takes a novel Lego blocks approach to composing an interface.
 
 ### ClojureDart
-ClojureDart is a port of Clojure to Dart, and comes with substantial Flutter support. That support includes dozens of self-contained example apps implemented using `cljd.flutter.alpha2` macrology to make Flutter more approachable. Looking ahead a bit, widgets implemented using `alpha2` may be included as sub-components in an `f/mx` component, but not the other way around. 
+ClojureDart is a port of Clojure to Dart, and comes with substantial Flutter support. That support includes dozens of self-contained example apps implemented using `cljd.flutter` macrology to make Flutter more approachable. Looking ahead a bit, widgets implemented using `cljd.flutter` may be included as sub-components in an `f/mx` component, but not the other way around. 
 
 The win here is Clojure's Lisp-y dynamism, including dynamic typing, and the flexible `map` data structure.
 
