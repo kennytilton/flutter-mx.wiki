@@ -1,5 +1,38 @@
 Random Flutter war stories and how they were survived.
 
+## "Just Use `cF`&trade;
+
+Anyone who caught my London presentation may recall an emphasis on granularity, specifically me calling out the Web/MX option to give the color property of the style attribute is own rule. The "win" is partly efficiency, partly making apps easy to build/debug. Always nice.
+
+Well, over the weekend I happened to explore generating more wrappers for the Flutter API, and decided to change things like m/TextStyle to fx/text-style. That went fine but was a yawn without any rules on individual style properties. Then I remembered all my bragging on granularity:
+```
+(column {:mainAxisAlignment m/MainAxisAlignment.center}
+  (text
+    {:style (cF (fx/text-style
+                  ;; !!!!!!!!! some silly rules demo-ing granularity... !!!!!!!!!!!!
+                  {:color    (cF (if (even? (mget (fm* :counter) :value))
+                                   m/Colors.red m/Colors.black))
+                   :fontSize (cF (+ 24.0 (* 1.0 (mget (fm* :counter) :value))))}))}
+    "The button push count is now:")
+  (text
+    {:style (fx/in-my-context [me ctx]
+              (-> (m/Theme.of ctx) .-textTheme .-displayLarge))}
+    {:name  :counter
+     :value (cI 0)}
+    (str (mget me :value))))
+```
+Sadly, in a world dominated by ReactJS "setState" granularity, we do not get the efficiency win -- the whole text widget gets rebuilt, whereas in HTML we can do targeted setProperty -- but the ability to decompose the app code into manageable bites is still nice.
+
+Speaking of setState, if the (fx/text-style..) is not wrapped in a cF formula, the style thinks it is modifying the column. Normally this does not happen because the DOM is just a tree, and MX macrology always wraps children in cF. I explored making the cF optional, but the MX auto-construction relies heavily on widget instantiation being silently deferred, and cFs are deferred.
+
+The funny thing is that, without the cF there was no stateful widget above the text-style, so f/mx could not find a place to setState and no updates occurred! Adding an explicit stateful-builder wrapper around the text sufficed, but feels noisier/heavier. 
+
+Opinions welcome, but it strikes me as an easier D/X to remember "always build reactive structure in formulas" vs. "if sth is not being refreshed, then try wrapping it in stateful-builder". tbh, even in Web/MX I never did dynamic/reactive outside a formula. And Dart veterans may even be more comfortable with "always wrap dynamic widgets in stateful-builder"!
+
+Another fun note. f/mx 2.0 no longer blindly allocates State on every widget. Yay. Instead, it looks at the f/mx proxy at build time to decide if a widget will need a setState to support dynamism and hence should build statefully. Wrapping the text-style in cF was necessary not just so it could see it was modifying the text, but also so the text got built with state so there would be sth to setState.
+
+Final (?) fun note. I was playing with the famous Counter demo, which is so simple that there was nothing above the text-style that was stateful, so I could "see" the bug: only the counter updated. Had there been a stateful widget higher, the setState would be of an unnecessarily high widget, causing excessive rebuilding. The text would have rebuilt along with the excess, so this bug would not have been visible without profiling.
+
 ## Re-populated component not redrawn
 _Problem:_ Tracing shows, for example, the children of a `grid-view+count` being rebuilt, but the screen only refreshes occasionally.
 
