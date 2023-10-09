@@ -1,6 +1,6 @@
 Random Flutter war stories and how they were survived.
 
-## "Just Use `cF`&trade;
+## "Just Use `cF`"&trade;
 
 Anyone who caught my London presentation may recall an emphasis on granularity, specifically me calling out the Web/MX option to give the color property of the style attribute is own rule. The "win" is partly efficiency, partly making apps easy to build/debug. Always nice.
 
