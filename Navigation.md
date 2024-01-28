@@ -59,34 +59,57 @@ Drilling down into `navig`, we look first at _navig-eq?_, the function used to d
 ### _navig_eq?_ match test function
 Here is the code, condensed:
 ```
-(defn- navig-eq? [seek poss]
+(defn- navig-eq? [seeking candidate]
   (cond
-    (fn? seek)
-    (seek poss)
+    (fn? seeking)
+    (seeking candidate)
     ;-
-    (keyword? seek)
-    (= seek (:name @poss))
+    (keyword? seeking)
+    (= seeking (:name @candidate))
     ;-
     :else
-    (= seek poss)))
+    (= seeking candidate)))
 ```
-The simplest navigation target is the `:name` of a model, the most powerful is a callback. We never search for a model instance, but the option is there.
+The simplest navigation target is the `:name` of a model, the most powerful is a callback. We ourselves never search for a model instance, but the option is there.
 
-### _fm-ancestor_ parent chain search
-Usage:      : `(fm-ancestor _what_ _where_)`
-Example: `(fget (fm-ancestor :my-radio-group me) :current-choice)`
-Parameters:
-    what    : a test function indicating if a model is the one sought;
-    where   : the starting model of ancestor search;
-    options :
-       me?   : [false] should the starting _where_ model be tested for a match?
-       wocd? : [true] should dependencies /not/ be formed when cell properties are read? Short for "without-cell-dependency".
-       must? : [true] should an exception be thrown if search fails? ie, "Must the navigation find the target _what_?
+### _navig_ full matrix search
+The `navig` signature:
+```
+(navig _seeking_ _starting-model_ & options)
+```
+...where _options_ are alternating keys and their values. One example, in a handler to increment a counter:
+```
+(floating-action-button
+  {:onPressed (dart-cb []
+                (let [ctr (navig :the-counter me
+                            :must? true :out true :inside? false)]
+                  (mupdate! ctr :counter inc)))}
+  (m/Icon m/Icons.add))
+```
+Parameter by parameter, with any default in parens:
+* _seeking_: required. A keyword name or a function taking one parameter, the node currently being tested;
+* _starting-model_: required. `navig` searches inside-out from this model;
+* _:must?_ (true): should `navig` throw an exception if search fails?;
+* _:me?_ (false): should _starting-point_ be considered?;
+* _:inside?_ (false): should structure under _starting-point_ be considered?;
+* _:out_ (true): should structure outside the sub-tree rooted by _starting-point_ be considered? If this value is `:asc-only`, only the ascendants, the `:mx` chain, will be considered;
+* _without-dependency?_ (true): when `navig` reads the `:kids` of other models, should reactive dependency be established?; and
+* _dbg_ (nil): feature not yet implemented, but see below for the `nav-dbg` utility.
 
-In brief, search recursively up testing _parent_s for a match.
+Another important value guiding `navig` is the properties to be investigated for the sought model, which in Flutter/MX defaults to:
+```
+(def ^:dynamic *nav-props*
+  [:kids :home :body
+   :persistentFooterButtons
+   :floatingActionButton])
+``` 
 
-### _fm-navig_ full matrix search
-more soon
+That can be overridden with the macro `with-nav-props`, eg:
+```
+(mget (with-nav-props [:app-bar]
+         (fm* :msg-sender)) :msg-stream)
+```
+
 
 ### Navigation cycles
 While omniscience is great, there is one hazard to avoid: cycles. Recall this feature of Matrix, which is vital to responsive interfaces:
