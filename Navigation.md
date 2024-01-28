@@ -13,10 +13,13 @@ That covers a lot, so much so that we think of such an object, not as inanimate 
 ## Enter Matrix
 > ma·trix ˈmātriks *noun* an environment in which something else takes form. *Origin:* Latin, female animal used for breeding, parent plant, from *matr-*, *mater*
 
-In our case, the "something else" taking form is our application, and in this section we document our preferred means of connecting models, the so-called _family_:
-* every model, except the matrix root model, has a fixed `parent` property;
-* every model can have a `kids` property, an ordered vector of zero or more children; and
-* a model can have `delegate` properties holding owned models. 
+In our case, the "something else" taking form is our application, and in this section we look at Matrix the _data structure_, a directed tree:
+* all nodes in a Matrix are `model`s;
+* every model, except the matrix root model, has a fixed `:mx` property;
+* the value of `:mx` in a given model is an incoming "edge" in the directed tree, a vector pair:
+* * the "from" model, which can be considered the "owner";
+* * the property in the "from" model that points to the given model, or to a collection that contains the given model; and
+* * a special property is `:kids`, an ordered vector of zero or more children, given special support by MX for navigation and model lifecycle.
 
 Model internals do not rely on the family mechanism; an ambitious developer can roll their own scheme for connecting models. For those so inclined, the recommended capabilities would be those offered by the Matrix family:
 * the children of a model should be potentially dynamic, as decided by a reactive formula;
@@ -37,19 +40,37 @@ The standard solution is some variation on [Facebook Flux](https://facebook.gith
 So how does one widget track down another widget where some desired state is maintained? Enter _navigation_.
 
 ## Navigation
-Because Matrix objects know their parents, a provided family utility _fm-navig_ can navigate from any given model to any other model, to read one of its properties. Because Matrix property formulas know the anaphoric property `me`, akin to JS `this` or Smalltalk `self`, Matrix properties can navigate from `me` to other models to use their properties for their calculations. Just for fun, we call this _omniscience_.
+Because Matrix models know their owners (the `:mx` property) a crucial _navig_ utility can reach any other model to read one of its properties. Because Matrix property formulas know the anaphoric property `me`, akin to JS `this` or Smalltalk `self`, Matrix formulas can navigate from `me` to other models to use their properties for their calculations. Just for fun, we call this _omniscience_.
 
 Likewise, event handlers and other imperative code, given access to the handler host `me`, can navigate to any other model in the app and mutate any of its input properties. We call this _omnipotence_. Together with _omniscience_, we have unconstrained state connectivity, without the manual wiring required by `Flux`.
 
-Now let us look at _fm_navig_ and other provided navigation utility.
+Now let us look at _navig_, the foundation of most convenience navigation utilities.
 
 ### Navigation utilities
-_fm_navig_ is the workhorse of "blind" navigation from one model to another. It is used by formulas and event handlers to read or mutate arbitrary program state. We say "blind" because we do not specify a search path; all we need provide is the starting point of the search and a _test_ function that indicates when a given visited model is the model sought. A different function, _fm_ancestor_ works similarly but travels only up the _parent_ chain. 
+_navig_ is the workhorse of "blind" navigation from one model to another. It is used by formulas and event handlers to read or mutate arbitrary program state. We say "blind" because we do not specify a full search path; all we need provide is:
+* the starting point of the search;
+* optional search hints; and
+* a _test_ function that indicates when a given visited model is the model sought. 
 
-Drilling down into that, we look first at _fm-navig-eq_, the function used to determine when we have a match. Then we look at `fm-ancestor`, since it is simpler and shares parameters with the hairier `fm-navig`.
+A different function, _fm_ancestor_ works similarly but travels only up the _parent_ chain. 
 
-### _fm-navig_eq?_ match test function
-RSN
+Drilling down into `navig`, we look first at _navig-eq?_, the function used to determine when we have a match. Then we look at `fm-ancestor`, since it is simpler and shares parameters with the hairier `fm-navig`.
+
+### _navig_eq?_ match test function
+Here is the code, condensed:
+```
+(defn- navig-eq? [seek poss]
+  (cond
+    (fn? seek)
+    (seek poss)
+    ;-
+    (keyword? seek)
+    (= seek (:name @poss))
+    ;-
+    :else
+    (= seek poss)))
+```
+The simplest navigation target is the `:name` of a model, the most powerful is a callback. We never search for a model instance, but the option is there.
 
 ### _fm-ancestor_ parent chain search
 Usage:      : `(fm-ancestor _what_ _where_)`
