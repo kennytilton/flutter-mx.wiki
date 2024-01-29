@@ -1,5 +1,4 @@
 ## Welcome to the Flutter/MX Wiki
-
 Flutter/MX applies the [Matrix](https://github.com/kennytilton/matrix/blob/main/README.md) reactive library to [Flutter](https://flutter.dev/), a Dart GUI, with [ClojureDart](https://github.com/Tensegritics/ClojureDart) as the implementation language. Gasp. Let us break all that down.
 
 ### Flutter
@@ -11,6 +10,7 @@ ClojureDart is a port of Clojure to Dart, and comes with substantial Flutter sup
 The win here is Clojure's Lisp-y dynamism, including dynamic typing, and the flexible `map` data structure.
 
 ### Matrix
+![Inverted tree](https://github.com/kennytilton/flutter-mx/blob/main/image/800px-Depth-first-tree.svg.png)
 Matrix adds a deep reactive/declarative paradigm to our mix, and more. Matrix breaks the mold of today's GUI frameworks in several ways:
 * _no Flux/Redux/Vuex secondary store_: GUI state is managed "in place", so there is no artificial secondary schema to work around, and none of the concomitant boilerplate. The GUI application _is_ the GUI schema;
 * _"point" reactivity_: All reactivity happens at the level of the instance property. Any property of an instance can be declared as the function of, or formula over, any properties of the same or other instances. Or properties can instead be declared to be so-called "inputs", mutable by imperative code, say, in an event handler. It cannot be formulae all the way down.
