@@ -120,7 +120,7 @@ The `navig` search:
 
 This GIF illustrates a search starting at the top of a tree:
 
-https://github.com/kennytilton/flutter-mx/blob/main/image/Depth-First-Search.gif
+![Tree search depth-first, pre-order, left to right](https://github.com/kennytilton/flutter-mx/blob/main/image/Depth-First-Search.gif)
 
 When given a starting point inside a tree, the search simply continues recursively with the "owning" node of the starting node, skipping the start when encountered recursively.
 
