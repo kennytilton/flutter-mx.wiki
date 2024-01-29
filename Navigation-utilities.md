@@ -11,3 +11,6 @@ fm*v | `[name & [prop me]]` | Search for NAME everywhere and return PROP, defaul
 fasc | `[name & [me]]` | Search strictly up `:mx` edges, exclusive of the starting point, which defaults lexically to 'me'.
 fasc-inc | `[name & [me]]` | Search strictly up `:mx` edges, inclusive of the starting point, which defaults lexically to 'me'.
 mav | `[PROP]` | Search strictly up from `me` inclusive, to the first node containing property PROP, and return the value.
+muv | `[name & [prop me]]` | First `fmu` NAME then `mget` PROP, defaulting to `:value`."
+muv-inc | `[name & [prop me]]` | First effectively `fmu-inc` NAME then `mget` PROP, defaulting to `:value`."
+m*v | `[name & [prop me]]` | fm* NAME and return PROP, defaulting to :value, starting from ME, default 'me
