@@ -6,9 +6,8 @@ Helper|params| Description
 --- | :----------------------------- | :---
 fmu | `[name & [me]]` | Search "up", a misnomer for `:out`, excluding the starting point, which defaults lexically to 'me'.
 fmu-inc | `[name & [me]]` | Search "up", a misnomer for `:out`, inclusive of the starting point, which defaults lexically to 'me'.
+fm* | `[name & [me]]` | Search for `name` including me, inside me, and around me, in that order. Must find NAME.
+fm*v | `[name & [prop me]]` | Search for NAME everywhere and return PROP, defaulting to `:value`. Must find.
 fasc | `[name & [me]]` | Search strictly up `:mx` edges, exclusive of the starting point, which defaults lexically to 'me'.
 fasc-inc | `[name & [me]]` | Search strictly up `:mx` edges, inclusive of the starting point, which defaults lexically to 'me'.
 mav | `[PROP]` | Search strictly up from `me` inclusive, to the first node containing property PROP, and return the value.
-RSN | | More
-
-tilton.mx.api/fasc (macro) [name & [me]]  Search strictly up exclusive of start
