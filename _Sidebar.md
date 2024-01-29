@@ -6,7 +6,7 @@
 ## Architecture
 ### [The Model: Lifecycle](https://github.com/kennytilton/flutter-mx/wiki/Matrix-Lifecycle)
 ### [The Family: Navigation](https://github.com/kennytilton/flutter-mx/wiki/Navigation)
-#### [Helpers](https://github.com/kennytilton/flutter-mx/wiki/Navigation-utilities)
+#### [Nav Helpers](https://github.com/kennytilton/flutter-mx/wiki/Navigation-utilities)
 ### [Research: Functional MX](https://github.com/kennytilton/flutter-mx/wiki/Functional-MX)
 
 ## Reference
