@@ -111,12 +111,15 @@ That can be overridden with the macro `with-nav-props`, eg:
 ```
 
 ### Search order
-The `navig` utility searches "inside out" the Matrix directed tree, imbuing the search with the nested scope inherited from the tree itself. The search proceeds, constrained by the arguments `me?`, `inside?`, and `out`, until the search succeeds or is exhausted:
-* test the starting point;
-* continue depth first, left to right; then
-* continue recursively up the incoming edge stored in the `:mx` property, skipping the starting point.
+The `navig` search:
+* constrained by the arguments `me?`, `inside?`, and `out`;
+* proceeds depth-first, pre-order, left to right;
+* starting at any node;
+* continues recursively up the tree, skipping the start node;
+* until the search succeeds or is exhausted.
 
-Note that the nested scoping means duplicate widget names are fine, since search starting anywhere in a repeating cluster will naturally find first the duplicate instance in the same cluster. With more sophisticated search, perhaps looking for the duplicate name in the prior or subsequent cluster, we use the most powerful version of `navig` in which a function decides the match, and can use state as needed to support the trickier requirement.
+
+Note that the nested scoping means duplicate widget names are not a problem, since search starting anywhere in a repeating cluster will naturally find first the duplicate instance in the same cluster. With more sophisticated search, perhaps looking for the duplicate name in the prior or subsequent cluster, we use the most powerful version of `navig` in which a function decides the match, and can use state as needed to support the trickier requirement.
 
 ### Navigation cycles
 While omniscience is great, there is one hazard to avoid: cycles. Recall this feature of Matrix, which is vital to responsive interfaces:
