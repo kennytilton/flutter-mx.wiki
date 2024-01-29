@@ -4,8 +4,8 @@
 ### [Origin Story](https://github.com/kennytilton/flutter-mx/wiki/Matrix-history)
 
 ## Architecture
-### [The Family](https://github.com/kennytilton/flutter-mx/wiki/The-Family)
-### [Model Lifecycle](https://github.com/kennytilton/flutter-mx/wiki/Matrix-Lifecycle)
+### [The Model: Lifecycle](https://github.com/kennytilton/flutter-mx/wiki/Matrix-Lifecycle)
+### [The Family: Navigation utilities](https://github.com/kennytilton/flutter-mx/wiki/Navigation)
 ### [Research: Functional MX](https://github.com/kennytilton/flutter-mx/wiki/Functional-MX)
 
 ## Reference
