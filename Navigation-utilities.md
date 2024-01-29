@@ -1,4 +1,4 @@
-A glossary of frequently used navigation helpers, and pointers on how to roll your own.
+A glossary of frequently used navigation helpers from `tilton.mx.api`, and pointers on how to roll your own.
 
 These are as they have evolved over the years, and they work for one developer. Feel free to come up with your own personal toolkit.
 
