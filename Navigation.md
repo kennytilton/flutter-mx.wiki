@@ -118,6 +118,11 @@ The `navig` search:
 * continues recursively up the tree, skipping the start node;
 * until the search succeeds or is exhausted.
 
+This GIF illustrates a search starting at the top of a tree:
+
+https://github.com/kennytilton/flutter-mx/blob/main/image/Depth-First-Search.gif
+
+When given a starting point inside a tree, the search simply continues recursively with the "owning" node of the starting node, skipping the start when encountered recursively.
 
 Note that the nested scoping means duplicate widget names are not a problem, since search starting anywhere in a repeating cluster will naturally find first the duplicate instance in the same cluster. With more sophisticated search, perhaps looking for the duplicate name in the prior or subsequent cluster, we use the most powerful version of `navig` in which a function decides the match, and can use state as needed to support the trickier requirement.
 
