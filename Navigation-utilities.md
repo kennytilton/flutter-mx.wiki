@@ -20,7 +20,10 @@ Above we see the helpers this author likes. You may not like them. And you may n
 
 To avoid macrology altogether, just use [the navig utility](https://github.com/kennytilton/flutter-mx/wiki/Navigation#navig-full-matrix-search).
 
-To create your own helpers, emulate this example. Notes will follow:
+To create your own helpers, emulate this example, which:
+* searches out...
+* for a property that defaults to `:value`...
+* from a starting node that defaults to `me`.
 
 ```
 (defmacro muv-inc
