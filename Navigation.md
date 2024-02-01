@@ -124,7 +124,7 @@ This GIF illustrates a search starting at the top of a tree:
 
 When given a starting point inside a tree, the search simply continues recursively with the "owning" node of the starting node, skipping the start when encountered recursively. ie:
 * starting at 5, the sequence would be 5-6-7-8-1-2-3-4-9-10;
-* starting at 4, the sequence would be 4-3-3-1-5-6-7-8-9-10;
+* starting at 4, the sequence would be 4-3-2-1-5-6-7-8-9-10;
 * starting at 10, the sequence would be 10-9-1-2-3-4-5-6-7-8.
 
 Note that the nested scoping means duplicate widget names are not a problem, since search starting anywhere in a repeating cluster will naturally find first the duplicate instance in the same cluster. With more sophisticated search, perhaps looking for the duplicate name in the prior or subsequent cluster, we use the most powerful version of `navig` in which a function decides the match, and can use state as needed to support the trickier requirement.
