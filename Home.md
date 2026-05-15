@@ -1,6 +1,9 @@
 ## Welcome to the Flutter/MX Wiki
 Flutter/MX applies the [Matrix](https://github.com/kennytilton/matrix/blob/main/README.md) reactive library to [Flutter](https://flutter.dev/), a Dart GUI, with [ClojureDart](https://github.com/Tensegritics/ClojureDart) as the implementation language. Gasp. Let us break all that down.
 
+### ...but first...
+ChatGPT and Codex [discuss F/MX](https://github.com/kennytilton/flutter-mx/wiki/AI-Analysis-Doc-of-F-MX).
+
 ### Flutter
 The Flutter GUI is written in Google [Dart](https://dart.dev/), a "client-optimized language for developing fast apps on any platform". By "any" they mean Web, mobile (iOS or Android), and even Win32, Cocoa, or UNIX desktops. Parenthetically, Dart is statically typed and object-oriented, and Flutter, we will see, takes a novel Lego blocks approach to composing an interface.
 
