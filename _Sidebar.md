@@ -2,6 +2,7 @@
 
 ## History
 ### [Origin Story](https://github.com/kennytilton/flutter-mx/wiki/Matrix-history)
+### [AI Speaks](https://github.com/kennytilton/flutter-mx/wiki/AI-Analysis-Doc-of-F-MX)
 
 ## Architecture
 ### [The Model: Lifecycle](https://github.com/kennytilton/flutter-mx/wiki/Matrix-Lifecycle)
